@@ -10,11 +10,17 @@
 </head>
 <body>
   <h1>ประวัติใบแจ้งค่าหอพัก</h1>
+
   <p id="status">กำลังเริ่มต้น LIFF...</p>
+  <p id="apiStatus">กำลังทดสอบ API...</p>
 
   <script>
+    const API_URL =
+      "https://script.google.com/macros/s/AKfycbzlWi75QBg4Zr6EOPw-8Y7jq2D4TfJoEWmXmovezIcFCf2YIxO5Ozk6g7jgIwtJVHfOFg/exec?api=test";
+
     async function initializeLiff() {
       const status = document.getElementById("status");
+      const apiStatus = document.getElementById("apiStatus");
 
       try {
         await liff.init({
@@ -27,7 +33,19 @@
 
       } catch (error) {
         status.innerText =
-          "เกิดข้อผิดพลาด: " + error.message;
+          "LIFF เกิดข้อผิดพลาด: " + error.message;
+      }
+
+      try {
+        const response = await fetch(API_URL);
+        const data = await response.json();
+
+        apiStatus.innerText =
+          "API: " + data.message;
+
+      } catch (error) {
+        apiStatus.innerText =
+          "API เชื่อมต่อไม่สำเร็จ: " + error.message;
       }
     }
 
