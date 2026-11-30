@@ -12,17 +12,19 @@
   <h1>ประวัติใบแจ้งค่าหอพัก</h1>
 
   <p id="status">กำลังเริ่มต้น LIFF...</p>
-  <p id="apiStatus">กำลังทดสอบ API...</p>
+  <p id="apiStatus">กำลังตรวจสอบตัวตน...</p>
 
   <script>
     const API_URL =
-      "https://script.google.com/macros/s/AKfycbzlWi75QBg4Zr6EOPw-8Y7jq2D4TfJoEWmXmovezIcFCf2YIxO5Ozk6g7jgIwtJVHfOFg/exec?api=test";
+      "https://script.google.com/macros/s/AKfycbzlWi75QBg4Zr6EOPw-8Y7jq2D4TfJoEWmXmovezIcFCf2YIxO5Ozk6g7jgIwtJVHfOFg/exec";
 
     async function initializeLiff() {
+
       const status = document.getElementById("status");
       const apiStatus = document.getElementById("apiStatus");
 
       try {
+
         await liff.init({
           liffId: "2012780706-nUJv8Ao2"
         });
@@ -31,22 +33,43 @@
           "LIFF เริ่มต้นสำเร็จ | อยู่ใน LINE: " +
           liff.isInClient();
 
-      } catch (error) {
-        status.innerText =
-          "LIFF เกิดข้อผิดพลาด: " + error.message;
-      }
+        // ตรวจสอบว่ามี ID Token หรือไม่
+        const idToken = liff.getIDToken();
 
-      try {
-        const response = await fetch(API_URL);
+        if (!idToken) {
+          apiStatus.innerText =
+            "ไม่พบ ID Token จาก LINE";
+          return;
+        }
+
+        // ส่ง ID Token ไปตรวจสอบที่ Apps Script
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=UTF-8"
+          },
+          body: JSON.stringify({
+            idToken: idToken
+          })
+        });
+
         const data = await response.json();
 
-        apiStatus.innerText =
-          "API: " + data.message;
+        if (data.success) {
+          apiStatus.innerText =
+            "API: " + data.message;
+        } else {
+          apiStatus.innerText =
+            "API: " + data.message;
+        }
 
       } catch (error) {
+
         apiStatus.innerText =
-          "API เชื่อมต่อไม่สำเร็จ: " + error.message;
+          "เกิดข้อผิดพลาด: " + error.message;
+
       }
+
     }
 
     initializeLiff();
