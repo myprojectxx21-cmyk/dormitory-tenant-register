@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ประวัติใบแจ้งค่าหอพัก</title>
+
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+</head>
+<body>
+  <h1>ประวัติใบแจ้งค่าหอพัก</h1>
+  <p id="status">กำลังเริ่มต้น LIFF...</p>
+
+  <script>
+    async function initializeLiff() {
+      const status = document.getElementById("status");
+
+      try {
+        await liff.init({
+          liffId: "2012780706-nUJv8Ao2"
+        });
+
+        status.innerText =
+          "LIFF เริ่มต้นสำเร็จ | อยู่ใน LINE: " +
+          liff.isInClient();
+
+      } catch (error) {
+        status.innerText =
+          "เกิดข้อผิดพลาด: " + error.message;
+      }
+    }
+
+    initializeLiff();
+  </script>
+</body>
+</html>
