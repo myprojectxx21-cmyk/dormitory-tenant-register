@@ -1,586 +1,632 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ประวัติใบแจ้งค่าหอพัก</title>
-  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ประวัติใบแจ้งค่าหอพัก</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 
-    body {
-      margin: 0;
-      font-family: sans-serif;
-      background: #FAF7F8;
-      color: #382932;
-    }
+<style>
+:root {
+  --wine: #76263F;
+  --wine-dark: #54172D;
+  --rose: #B76E84;
+  --rose-soft: #F3E3E9;
+  --bg: #FBF7F8;
+  --card: #FFFFFF;
+  --text: #38252C;
+  --muted: #907C84;
+  --green: #477C64;
+  --green-soft: #E6F2EB;
+  --red-soft: #F8E5E9;
+  --shadow: 0 5px 22px rgba(90, 34, 54, .07);
+}
 
-    .header {
-      background: linear-gradient(135deg, #5E142D, #800020);
-      color: white;
-      padding: 28px 22px 35px;
-      border-radius: 0 0 28px 28px;
-    }
+* {
+  box-sizing: border-box;
+}
 
-    .header-label {
-      font-size: 13px;
-      letter-spacing: 1px;
-      opacity: .85;
-    }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
 
-    .header h1 {
-      margin: 12px 0;
-      font-size: 25px;
-    }
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  padding: 22px;
+}
 
-    .header p {
-      margin: 0;
-      font-size: 14px;
-      opacity: .9;
-    }
+/* Header */
 
-    .container {
-      max-width: 650px;
-      margin: auto;
-      padding: 18px;
-    }
+.header {
+  background: linear-gradient(135deg, #54172D, #87334F);
+  color: white;
+  padding: 28px;
+  border-radius: 22px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
 
-    .summary {
-      background: white;
-      margin-top: -10px;
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 5px 18px rgba(128,0,32,.10);
-      border: 1px solid #F0E1E6;
-    }
+.header-label {
+  font-size: 13px;
+  opacity: .8;
+  margin-bottom: 8px;
+}
 
-    .summary-title {
-      font-size: 14px;
-      color: #89727C;
-      margin-bottom: 10px;
-    }
+.header h1 {
+  margin: 0 0 10px;
+  font-size: 25px;
+}
 
-    .summary-amount {
-      color: #800020;
-      font-size: 30px;
-      font-weight: bold;
-    }
+.header p {
+  margin: 0;
+  font-size: 14px;
+  opacity: .85;
+}
 
-    .summary-detail {
-      margin-top: 14px;
-      display: flex;
-      gap: 10px;
-    }
+/* Summary */
 
-    .summary-item {
-      background: #F5E9ED;
-      border-radius: 12px;
-      padding: 12px;
-      flex: 1;
-      text-align: center;
-    }
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
 
-    .summary-item strong {
-      display: block;
-      font-size: 20px;
-      color: #800020;
-      margin-bottom: 5px;
-    }
+.summary-card {
+  background: white;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
 
-    .summary-item span {
-      font-size: 12px;
-      color: #806875;
-    }
+.summary-card.primary {
+  background: linear-gradient(135deg, #F3E2E8, #F8EEF1);
+}
 
-    .section-title {
-      font-size: 18px;
-      font-weight: bold;
-      margin: 25px 0 14px;
-      color: #5E142D;
-    }
+.summary-label {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
 
-    .filters {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      margin-bottom: 16px;
-      padding-bottom: 3px;
-    }
+.summary-value {
+  font-size: 25px;
+  font-weight: bold;
+  color: var(--wine);
+}
 
-    .filter-btn {
-      white-space: nowrap;
-      border: 1px solid #E5CCD5;
-      background: white;
-      color: #725663;
-      padding: 10px 16px;
-      border-radius: 30px;
-      font-size: 14px;
-      cursor: pointer;
-      transition: .2s;
-    }
+.summary-note {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
 
-    .filter-btn.active {
-      background: #800020;
-      color: white;
-      border-color: #800020;
-      box-shadow: 0 3px 8px rgba(128,0,32,.18);
-    }
+/* Filter */
 
-    .filter-btn:active {
-      transform: scale(.96);
-    }
+.section-title {
+  font-size: 19px;
+  font-weight: bold;
+  margin: 26px 0 14px;
+}
 
-    .bill-card {
-      background: white;
-      border-radius: 18px;
-      margin-bottom: 16px;
-      padding: 19px;
-      box-shadow: 0 4px 14px rgba(80,30,50,.05);
-      border: 1px solid #F0E5E9;
-      animation: appear .25s ease;
-    }
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
 
-    @keyframes appear {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+.filter-btn {
+  border: 1px solid #E8D5DC;
+  background: white;
+  color: var(--wine);
+  padding: 10px 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 14px;
+}
 
-    .bill-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
+.filter-btn.active {
+  background: var(--wine);
+  color: white;
+  border-color: var(--wine);
+}
 
-    .bill-month {
-      color: #800020;
-      font-size: 19px;
-      font-weight: bold;
-    }
+/* Bill cards */
 
-    .badge {
-      font-size: 12px;
-      font-weight: bold;
-      padding: 7px 12px;
-      border-radius: 30px;
-      white-space: nowrap;
-    }
+.bill-card {
+  background: white;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid #F1E8EB;
+}
 
-    .badge-unpaid {
-      background: #FFF0E5;
-      color: #AD5A19;
-    }
+.bill-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
 
-    .badge-paid {
-      background: #E6F4EA;
-      color: #287A48;
-    }
+.bill-month {
+  font-size: 17px;
+  font-weight: bold;
+}
 
-    .bill-amount-label {
-      color: #8B7B86;
-      font-size: 13px;
-    }
+.bill-id {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+  word-break: break-word;
+}
 
-    .bill-amount {
-      font-size: 27px;
-      font-weight: bold;
-      color: #382932;
-      margin: 6px 0 16px;
-    }
+.badge {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 30px;
+  font-size: 12px;
+  white-space: nowrap;
+}
 
-    .bill-info {
-      background: #FAF5F7;
-      padding: 12px;
-      border-radius: 12px;
-      font-size: 14px;
-      color: #715C68;
-      margin-bottom: 16px;
-    }
+.badge.paid {
+  background: var(--green-soft);
+  color: var(--green);
+}
 
-    .bill-info div {
-      margin: 5px 0;
-    }
+.badge.unpaid {
+  background: var(--red-soft);
+  color: var(--wine);
+}
 
-    .pdf-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background: #800020;
-      color: white;
-      text-decoration: none;
-      padding: 14px;
-      border-radius: 12px;
-      font-weight: bold;
-      font-size: 15px;
-      transition: .2s;
-    }
+.bill-amount {
+  margin-top: 22px;
+  font-size: 13px;
+  color: var(--muted);
+}
 
-    .pdf-btn:hover {
-      background: #5E142D;
-    }
+.amount {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--wine);
+  margin-top: 5px;
+}
 
-    .pdf-btn:active {
-      transform: scale(.98);
-    }
+.bill-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px solid #F2E8EC;
+  font-size: 13px;
+}
 
-    .no-pdf {
-      text-align: center;
-      font-size: 13px;
-      color: #A08E98;
-      padding: 10px;
-    }
+.bill-info span:first-child {
+  color: var(--muted);
+}
 
-    .empty {
-      background: white;
-      padding: 30px 20px;
-      border-radius: 18px;
-      text-align: center;
-      color: #897A85;
-      border: 1px solid #F0E5E9;
-    }
+.pdf-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  background: var(--wine);
+  color: white;
+  padding: 13px;
+  border-radius: 12px;
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: bold;
+}
 
-    .empty-icon {
-      font-size: 40px;
-      margin-bottom: 10px;
-    }
+.pdf-btn:hover {
+  background: var(--wine-dark);
+}
 
-    #statusMessage {
-      text-align: center;
-      font-size: 14px;
-      color: #FCEBF0;
-      margin-top: 12px;
-    }
+.empty {
+  background: white;
+  padding: 35px 20px;
+  text-align: center;
+  border-radius: 18px;
+  color: var(--muted);
+  box-shadow: var(--shadow);
+}
 
-    .footer {
-      text-align: center;
-      padding: 25px 10px;
-      font-size: 12px;
-      color: #A18D98;
-    }
+.loading {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+}
 
-    @media (max-width: 380px) {
-      .summary-amount {
-        font-size: 25px;
-      }
+.footer {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 25px 10px;
+}
 
-      .bill-month {
-        font-size: 17px;
-      }
+@media (max-width: 600px) {
+  .container {
+    padding: 15px;
+  }
 
-      .bill-amount {
-        font-size: 24px;
-      }
-    }
-  </style>
+  .header {
+    padding: 23px;
+    border-radius: 18px;
+  }
+
+  .header h1 {
+    font-size: 22px;
+  }
+
+  .summary {
+    gap: 10px;
+  }
+
+  .summary-card {
+    padding: 17px;
+    border-radius: 16px;
+  }
+
+  .summary-value {
+    font-size: 21px;
+  }
+
+  .bill-card {
+    padding: 17px;
+  }
+
+  .bill-month {
+    font-size: 15px;
+  }
+
+  .amount {
+    font-size: 22px;
+  }
+
+  .filter-btn {
+    padding: 9px 15px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <div class="header">
-    <div class="header-label">DORMITORY BILLING</div>
+<div class="container">
+
+  <header class="header">
+    <div class="header-label">TENANT PORTAL</div>
     <h1>ประวัติใบแจ้งค่าหอพัก</h1>
-    <p>ตรวจสอบรายการค่าใช้จ่ายย้อนหลังของคุณ</p>
-    <div id="statusMessage">กำลังเชื่อมต่อ LINE...</div>
+    <p>ตรวจสอบยอดค่าใช้จ่ายและประวัติใบแจ้งค่าหอพักของคุณ</p>
+  </header>
+
+  <section class="summary">
+
+    <div class="summary-card primary">
+      <div class="summary-label">ยอดค้างชำระ</div>
+      <div class="summary-value" id="unpaidTotal">฿0.00</div>
+      <div class="summary-note">ยอดรวมของบิลที่ยังไม่ได้ชำระ</div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-label">รายการใบแจ้งทั้งหมด</div>
+      <div class="summary-value" id="billCount">0 รายการ</div>
+      <div class="summary-note" id="unpaidCount">ค้างชำระ 0 รายการ</div>
+    </div>
+
+  </section>
+
+  <div class="section-title">รายการใบแจ้งค่าหอพัก</div>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">ทั้งหมด</button>
+    <button class="filter-btn" data-filter="unpaid">ค้างชำระ</button>
+    <button class="filter-btn" data-filter="paid">ชำระแล้ว</button>
   </div>
 
-  <div class="container">
-
-    <div class="summary">
-      <div class="summary-title">ยอดค้างชำระทั้งหมด</div>
-      <div class="summary-amount" id="unpaidTotal">0 บาท</div>
-
-      <div class="summary-detail">
-        <div class="summary-item">
-          <strong id="billCount">0</strong>
-          <span>ใบแจ้งค่าหอพัก</span>
-        </div>
-
-        <div class="summary-item">
-          <strong id="unpaidCount">0</strong>
-          <span>รายการค้างชำระ</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="section-title">รายการใบแจ้งค่าหอพัก</div>
-
-    <div class="filters">
-      <button class="filter-btn active" data-filter="all">
-        ทั้งหมด
-      </button>
-
-      <button class="filter-btn" data-filter="unpaid">
-        ยังไม่ชำระ
-      </button>
-
-      <button class="filter-btn" data-filter="paid">
-        ชำระแล้ว
-      </button>
-    </div>
-
-    <div id="billContainer"></div>
-
-    <div class="footer">
-      Dormitory Billing System
-    </div>
-
+  <div id="billList">
+    <div class="loading">กำลังโหลดข้อมูล...</div>
   </div>
 
-  <script>
-    const LIFF_ID = "2012780706-nUJv8Ao2";
+  <div class="footer">
+    Dormitory Billing System
+  </div>
 
-    const API_URL =
-      "https://script.google.com/macros/s/AKfycbzLZPf-QHhwFNU5onwV8toy6rwEvR6qJ8UfW36jX6zSI8b9ujoEaGtt5_Ai1jP8hpCWHg/exec";
+</div>
 
-    let allBills = [];
-    let currentFilter = "all";
+<script>
+const LIFF_ID = "2012780706-nUJv8Ao2";
 
-    async function initializeLiff() {
-      const statusMessage =
-        document.getElementById("statusMessage");
+const API_URL =
+"https://script.google.com/macros/s/AKfycbzLZPf-QHhwFNU5onwV8toy6rwEvR6qJ8UfW36jX6zSI8b9ujoEaGtt5_Ai1jP8hpCWHg/exec";
 
-      try {
-        await liff.init({ liffId: LIFF_ID });
+let bills = [];
+let currentFilter = "all";
 
-        if (!liff.isLoggedIn()) {
-          liff.login();
-          return;
-        }
+async function init() {
+  try {
+    await liff.init({ liffId: LIFF_ID });
 
-        await loadBills();
-
-      } catch (error) {
-        statusMessage.textContent =
-          "เกิดข้อผิดพลาด: " + error.message;
-      }
+    if (!liff.isLoggedIn()) {
+      liff.login();
+      return;
     }
 
-    async function loadBills() {
-      const statusMessage =
-        document.getElementById("statusMessage");
+    const idToken = liff.getIDToken();
 
-      try {
-        statusMessage.textContent =
-          "กำลังโหลดข้อมูล...";
-
-        const idToken = liff.getIDToken();
-
-        if (!idToken) {
-          throw new Error("ไม่พบ ID Token จาก LINE");
-        }
-
-        const response = await fetch(API_URL, {
-          method: "POST",
-          redirect: "follow",
-          headers: {
-            "Content-Type": "text/plain;charset=utf-8"
-          },
-          body: JSON.stringify({
-            action: "getBills",
-            idToken: idToken
-          })
-        });
-
-        if (!response.ok) {
-          throw new Error("HTTP " + response.status);
-        }
-
-        const responseText = await response.text();
-        const result = JSON.parse(responseText);
-
-        if (!result.success) {
-          throw new Error(
-            result.message || "ไม่สามารถดึงข้อมูลบิลได้"
-          );
-        }
-
-        allBills = result.bills || [];
-
-        allBills.sort((a, b) =>
-          String(b.BillingMonth || "")
-            .localeCompare(String(a.BillingMonth || ""))
-        );
-
-        updateSummary();
-        renderBills();
-
-        statusMessage.textContent = "โหลดข้อมูลสำเร็จ";
-
-      } catch (error) {
-        statusMessage.textContent =
-          "เกิดข้อผิดพลาด: " + error.message;
-      }
+    if (!idToken) {
+      throw new Error("ไม่สามารถรับ ID Token ได้");
     }
 
-    function updateSummary() {
-      const unpaidBills = allBills.filter(
-        bill => bill.BillStatus === "ยังไม่ชำระ"
-      );
+    await fetchBills(idToken);
 
-      const total = unpaidBills.reduce(
-        (sum, bill) => sum + Number(bill.TotalAmount || 0),
-        0
-      );
+  } catch (error) {
+    console.error(error);
+    document.getElementById("billList").innerHTML =
+      '<div class="empty">ไม่สามารถโหลดข้อมูลได้ กรุณาลองใหม่อีกครั้ง</div>';
+  }
+}
 
-      document.getElementById("unpaidTotal").textContent =
-        total.toLocaleString("th-TH") + " บาท";
+async function fetchBills(idToken) {
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify({
+      action: "getBills",
+      idToken: idToken
+    })
+  });
 
-      document.getElementById("billCount").textContent =
-        allBills.length;
+  const result = await response.json();
 
-      document.getElementById("unpaidCount").textContent =
-        unpaidBills.length;
+  if (result.success === false) {
+    throw new Error(result.message || "โหลดบิลไม่สำเร็จ");
+  }
+
+  bills = extractBills(result);
+
+  renderSummary();
+  renderBills();
+}
+
+function extractBills(result) {
+  if (Array.isArray(result)) return result;
+
+  if (Array.isArray(result.bills)) return result.bills;
+
+  if (Array.isArray(result.data)) return result.data;
+
+  if (result.data && Array.isArray(result.data.bills)) {
+    return result.data.bills;
+  }
+
+  if (result.result && Array.isArray(result.result.bills)) {
+    return result.result.bills;
+  }
+
+  return [];
+}
+
+function getValue(bill, keys, fallback = "") {
+  for (const key of keys) {
+    if (bill[key] !== undefined && bill[key] !== null && bill[key] !== "") {
+      return bill[key];
     }
+  }
+  return fallback;
+}
 
-    function renderBills() {
-      const container =
-        document.getElementById("billContainer");
+function getAmount(bill) {
+  return Number(getValue(bill, [
+    "TotalAmount",
+    "totalAmount",
+    "total",
+    "amount"
+  ], 0)) || 0;
+}
 
-      container.innerHTML = "";
+function getStatus(bill) {
+  const raw = String(getValue(bill, [
+    "Status",
+    "status",
+    "PaymentStatus"
+  ], "")).trim().toLowerCase();
 
-      let filteredBills = allBills;
+  if (
+    raw.includes("paid") ||
+    raw.includes("ชำระ") ||
+    raw.includes("จ่ายแล้ว")
+  ) {
+    return "paid";
+  }
 
-      if (currentFilter === "unpaid") {
-        filteredBills = allBills.filter(
-          bill => bill.BillStatus === "ยังไม่ชำระ"
-        );
-      }
+  return "unpaid";
+}
 
-      if (currentFilter === "paid") {
-        filteredBills = allBills.filter(
-          bill => bill.BillStatus === "ชำระแล้ว"
-        );
-      }
+function formatMonth(value) {
+  if (!value) return "-";
 
-      if (filteredBills.length === 0) {
-        container.innerHTML = `
-          <div class="empty">
-            <div class="empty-icon">📄</div>
-            <div>ไม่พบรายการใบแจ้งค่าหอพัก</div>
+  const text = String(value);
+
+  const match = text.match(/^(\d{4})-(\d{1,2})$/);
+
+  if (match) {
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+
+    const date = new Date(year, month - 1, 1);
+
+    return date.toLocaleDateString("th-TH", {
+      month: "long",
+      year: "numeric"
+    });
+  }
+
+  const date = new Date(value);
+
+  if (!isNaN(date.getTime())) {
+    return date.toLocaleDateString("th-TH", {
+      month: "long",
+      year: "numeric"
+    });
+  }
+
+  return text;
+}
+
+function formatDueDate(value) {
+  if (!value) return "-";
+
+  const text = String(value);
+
+  const match = text.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+
+  if (match) {
+    return text;
+  }
+
+  const date = new Date(value);
+
+  if (isNaN(date.getTime())) return text;
+
+  return date.toLocaleDateString("th-TH", {
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  });
+}
+
+function formatMoney(value) {
+  return Number(value).toLocaleString("th-TH", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
+
+function renderSummary() {
+  const unpaidBills = bills.filter(b => getStatus(b) === "unpaid");
+
+  const total = unpaidBills.reduce((sum, bill) => {
+    return sum + getAmount(bill);
+  }, 0);
+
+  document.getElementById("unpaidTotal").textContent =
+    "฿" + formatMoney(total);
+
+  document.getElementById("billCount").textContent =
+    bills.length + " รายการ";
+
+  document.getElementById("unpaidCount").textContent =
+    "ค้างชำระ " + unpaidBills.length + " รายการ";
+}
+
+function renderBills() {
+  const list = document.getElementById("billList");
+
+  let filtered = bills.filter(bill => {
+    if (currentFilter === "all") return true;
+    return getStatus(bill) === currentFilter;
+  });
+
+  filtered.sort((a, b) => {
+    const monthA = String(getValue(a, ["BillingMonth", "billingMonth"], ""));
+    const monthB = String(getValue(b, ["BillingMonth", "billingMonth"], ""));
+    return monthB.localeCompare(monthA);
+  });
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="empty">ไม่พบรายการใบแจ้งค่าหอพัก</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(bill => {
+    const month = getValue(bill, ["BillingMonth", "billingMonth"], "");
+    const billID = getValue(bill, ["BillID", "billID", "id"], "-");
+    const amount = getAmount(bill);
+    const status = getStatus(bill);
+    const dueDate = getValue(bill, ["DueDate", "dueDate"], "");
+    const pdf = getValue(bill, [
+      "PDFUrl",
+      "PdfUrl",
+      "pdfUrl",
+      "DocumentUrl",
+      "documentUrl"
+    ], "");
+
+    const statusText = status === "paid" ? "ชำระแล้ว" : "ค้างชำระ";
+
+    return `
+      <div class="bill-card">
+
+        <div class="bill-top">
+          <div>
+            <div class="bill-month">${escapeHTML(formatMonth(month))}</div>
+            <div class="bill-id">เลขที่ใบแจ้ง: ${escapeHTML(billID)}</div>
           </div>
-        `;
-        return;
-      }
 
-      filteredBills.forEach(bill => {
-        const isPaid = bill.BillStatus === "ชำระแล้ว";
+          <span class="badge ${status}">
+            ${statusText}
+          </span>
+        </div>
 
-        const card = document.createElement("div");
-        card.className = "bill-card";
+        <div class="bill-amount">ยอดรวมทั้งสิ้น</div>
+        <div class="amount">฿${formatMoney(amount)}</div>
 
-        const pdfButton = bill.PDFLink
+        <div class="bill-info">
+          <span>กำหนดชำระ</span>
+          <span>${escapeHTML(formatDueDate(dueDate))}</span>
+        </div>
+
+        ${
+          pdf
           ? `<a class="pdf-btn"
-                href="${escapeHTML(bill.PDFLink)}"
-                target="_blank"
-                rel="noopener noreferrer">
-                📄 เปิดใบแจ้งค่าหอพัก PDF
+               href="${escapeHTML(pdf)}"
+               target="_blank"
+               rel="noopener">
+               เปิดใบแจ้งค่าหอพัก
              </a>`
-          : `<div class="no-pdf">
-                ไม่มีไฟล์ PDF สำหรับรายการนี้
-             </div>`;
+          : ""
+        }
 
-        card.innerHTML = `
-          <div class="bill-top">
-            <div class="bill-month">
-              ${escapeHTML(formatMonth(bill.BillingMonth))}
-            </div>
+      </div>
+    `;
+  }).join("");
+}
 
-            <span class="badge ${isPaid ? "badge-paid" : "badge-unpaid"}">
-              ${isPaid ? "✓ ชำระแล้ว" : "● ยังไม่ชำระ"}
-            </span>
-          </div>
+document.querySelectorAll(".filter-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.classList.remove("active");
+    });
 
-          <div class="bill-amount-label">
-            ยอดค่าใช้จ่าย
-          </div>
+    button.classList.add("active");
+    currentFilter = button.dataset.filter;
+    renderBills();
+  });
+});
 
-          <div class="bill-amount">
-            ${Number(bill.TotalAmount || 0)
-              .toLocaleString("th-TH")} บาท
-          </div>
-
-          <div class="bill-info">
-            <div>📅 กำหนดชำระ: ${escapeHTML(formatDueDate(bill.DueDate))}</div>
-          </div>
-
-          ${pdfButton}
-        `;
-
-        container.appendChild(card);
-      });
-    }
-
-    function formatMonth(value) {
-      if (!value) return "-";
-
-      const date = new Date(value);
-
-      if (isNaN(date.getTime())) {
-        return String(value);
-      }
-
-      const months = [
-        "มกราคม", "กุมภาพันธ์", "มีนาคม",
-        "เมษายน", "พฤษภาคม", "มิถุนายน",
-        "กรกฎาคม", "สิงหาคม", "กันยายน",
-        "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
-      ];
-
-      return months[date.getMonth()] +
-        " " + (date.getFullYear() + 543);
-    }
-
-    function formatDueDate(value) {
-      if (!value) return "-";
-
-      const date = new Date(value);
-
-      if (isNaN(date.getTime())) {
-        return String(value);
-      }
-
-      const day = String(date.getDate()).padStart(2, "0");
-      const month = String(date.getMonth() + 1).padStart(2, "0");
-      const year = date.getFullYear() + 543;
-
-      return day + "/" + month + "/" + year;
-    }
-
-    function escapeHTML(value) {
-      return String(value ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    document.querySelectorAll(".filter-btn")
-      .forEach(button => {
-        button.addEventListener("click", () => {
-          document.querySelectorAll(".filter-btn")
-            .forEach(btn => btn.classList.remove("active"));
-
-          button.classList.add("active");
-
-          currentFilter = button.dataset.filter;
-
-          renderBills();
-        });
-      });
-
-    initializeLiff();
-  </script>
+init();
+</script>
 
 </body>
 </html>
