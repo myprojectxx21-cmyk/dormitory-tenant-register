@@ -390,7 +390,7 @@
         console.log("รับข้อมูลบิลเรียบร้อย:", billsData);
       } catch (error) {
         console.error("LIFF initialization error:", error);
-        showError("เชื่อมต่อ LINE ไม่สำเร็จ");
+        showError("เชื่อมต่อ LINE ไม่สำเร็จ: " + error.message);
       }
     }
 
