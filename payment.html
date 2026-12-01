@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แจ้งชำระเงิน | Dormitory</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Prompt', sans-serif;
+      background: #FFF7F8;
+      color: #593344;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: auto;
+      padding: 24px 18px 40px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #762C46, #9A526C);
+      color: white;
+      padding: 25px 22px;
+      border-radius: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 22px rgba(118, 44, 70, 0.15);
+    }
+
+    .header h1 {
+      font-size: 23px;
+      margin: 0 0 5px;
+      font-weight: 500;
+    }
+
+    .header p {
+      font-size: 13px;
+      margin: 0;
+      color: #F5DDE5;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #F0DDE3;
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 15px rgba(90, 45, 65, 0.04);
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 500;
+      color: #762C46;
+      margin: 0 0 18px;
+    }
+
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    .bill-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .bill-label {
+      color: #967487;
+    }
+
+    .bill-value {
+      text-align: right;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    .amount-box {
+      background: #FFF3F6;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      margin-top: 18px;
+    }
+
+    .amount-label {
+      color: #967487;
+      font-size: 13px;
+    }
+
+    .amount {
+      color: #762C46;
+      font-size: 29px;
+      font-weight: 600;
+      margin-top: 5px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 400;
+      margin-bottom: 8px;
+      color: #765866;
+    }
+
+    input[type="date"] {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #E8D5DC;
+      border-radius: 12px;
+      background: #FFFAFB;
+      font-family: inherit;
+      font-size: 14px;
+      color: #593344;
+      outline: none;
+    }
+
+    input[type="date"]:focus {
+      border-color: #9A526C;
+    }
+
+    .upload-box {
+      border: 2px dashed #DDB9C7;
+      background: #FFF8FA;
+      border-radius: 16px;
+      padding: 25px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .upload-box:hover {
+      background: #FFF0F4;
+    }
+
+    .upload-icon {
+      font-size: 35px;
+      margin-bottom: 8px;
+    }
+
+    .upload-title {
+      color: #762C46;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .upload-description {
+      color: #A58A99;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    #slipInput {
+      display: none;
+    }
+
+    #previewContainer {
+      display: none;
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    #slipPreview {
+      max-width: 100%;
+      max-height: 400px;
+      border-radius: 14px;
+      border: 1px solid #F0DDE3;
+      object-fit: contain;
+    }
+
+    .remove-btn {
+      margin-top: 10px;
+      border: none;
+      background: #F8E8EE;
+      color: #762C46;
+      border-radius: 10px;
+      padding: 8px 15px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 15px;
+      padding: 16px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 500;
+      background: #762C46;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(118, 44, 70, 0.18);
+      transition: 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: #632238;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .note {
+      font-size: 12px;
+      color: #A58A99;
+      text-align: center;
+      line-height: 1.8;
+      margin-top: 16px;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      color: #9A526C;
+      text-decoration: none;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+
+    .message {
+      display: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
+    .message.error {
+      display: block;
+      background: #FFF0F0;
+      color: #A33A45;
+    }
+
+    @media (max-width: 380px) {
+      .container {
+        padding: 18px 12px 30px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .amount {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <header class="header">
+      <h1>แจ้งชำระเงิน</h1>
+      <p>ส่งหลักฐานการชำระค่าหอพัก</p>
+    </header>
+
+    <section class="card">
+      <h2 class="section-title">รายละเอียดใบแจ้งค่าหอพัก</h2>
+
+      <div class="bill-row">
+        <span class="bill-label">เลขที่ใบแจ้ง</span>
+        <span class="bill-value" id="billID">-</span>
+      </div>
+
+      <div class="bill-row">
+        <span class="bill-label">เดือนที่เรียกเก็บ</span>
+        <span class="bill-value" id="billingMonth">-</span>
+      </div>
+
+      <div class="bill-row">
+        <span class="bill-label">ห้องพัก</span>
+        <span class="bill-value" id="roomNumber">-</span>
+      </div>
+
+      <div class="amount-box">
+        <div class="amount-label">ยอดที่ต้องชำระ</div>
+        <div class="amount" id="totalAmount">-</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">ข้อมูลการชำระเงิน</h2>
+
+      <div style="margin-bottom:22px;">
+        <label for="paymentDate">วันที่ชำระเงิน</label>
+        <input type="date" id="paymentDate" required>
+      </div>
+
+      <label>หลักฐานการโอนเงิน</label>
+
+      <label for="slipInput" class="upload-box">
+        <div class="upload-icon">📷</div>
+        <div class="upload-title">เลือกภาพสลิปการโอนเงิน</div>
+        <div class="upload-description">
+          รองรับไฟล์ภาพ JPG, PNG
+        </div>
+      </label>
+
+      <input
+        type="file"
+        id="slipInput"
+        accept="image/jpeg,image/png,image/webp"
+      >
+
+      <div id="previewContainer">
+        <img id="slipPreview" alt="ตัวอย่างสลิปการโอนเงิน">
+        <br>
+        <button type="button" class="remove-btn" id="removeSlip">
+          ลบรูปที่เลือก
+        </button>
+      </div>
+    </section>
+
+    <div id="errorMessage" class="message"></div>
+
+    <button type="button" class="submit-btn" id="submitBtn">
+      ส่งแจ้งชำระเงิน
+    </button>
+
+    <p class="note">
+      กรุณาตรวจสอบข้อมูลและหลักฐานการโอนเงินก่อนส่ง<br>
+      ระบบจะส่งข้อมูลให้เจ้าของหอพักตรวจสอบ
+    </p>
+
+    <a href="history.html" class="back-link">
+      กลับหน้าประวัติใบแจ้งค่าหอพัก
+    </a>
+
+  </div>
+
+  <script>
+    const slipInput = document.getElementById("slipInput");
+    const previewContainer = document.getElementById("previewContainer");
+    const slipPreview = document.getElementById("slipPreview");
+    const removeSlip = document.getElementById("removeSlip");
+    const paymentDate = document.getElementById("paymentDate");
+    const errorMessage = document.getElementById("errorMessage");
+    const submitBtn = document.getElementById("submitBtn");
+
+    let selectedSlip = null;
+    let previewURL = null;
+
+    // ตั้งวันที่เริ่มต้นเป็นวันที่ปัจจุบัน
+    const today = new Date();
+    const localDate = new Date(
+      today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
+
+    paymentDate.value = localDate;
+
+    // อ่านข้อมูลบิลจาก URL (สำหรับการแสดงผลเบื้องต้น)
+    const params = new URLSearchParams(window.location.search);
+
+    document.getElementById("billID").textContent =
+      params.get("billID") || "-";
+
+    document.getElementById("billingMonth").textContent =
+      params.get("billingMonth") || "-";
+
+    document.getElementById("roomNumber").textContent =
+      params.get("roomNumber") || "-";
+
+    const amount = params.get("amount");
+
+    document.getElementById("totalAmount").textContent =
+      amount !== null && amount !== ""
+        ? Number(amount).toLocaleString("th-TH", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+          }) + " บาท"
+        : "-";
+
+    // เลือกสลิป
+    slipInput.addEventListener("change", function () {
+      errorMessage.className = "message";
+      errorMessage.textContent = "";
+
+      const file = this.files[0];
+
+      if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        showError("กรุณาเลือกไฟล์รูปภาพเท่านั้น");
+        this.value = "";
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        showError("รูปภาพต้องมีขนาดไม่เกิน 5 MB");
+        this.value = "";
+        return;
+      }
+
+      if (previewURL) {
+        URL.revokeObjectURL(previewURL);
+      }
+
+      selectedSlip = file;
+      previewURL = URL.createObjectURL(file);
+
+      slipPreview.src = previewURL;
+      previewContainer.style.display = "block";
+    });
+
+    // ลบสลิปที่เลือก
+    removeSlip.addEventListener("click", function () {
+      slipInput.value = "";
+      selectedSlip = null;
+
+      if (previewURL) {
+        URL.revokeObjectURL(previewURL);
+        previewURL = null;
+      }
+
+      slipPreview.removeAttribute("src");
+      previewContainer.style.display = "none";
+    });
+
+    // แสดงข้อความผิดพลาด
+    function showError(message) {
+      errorMessage.textContent = message;
+      errorMessage.className = "message error";
+    }
+
+    // ตรวจสอบข้อมูลก่อนส่ง
+    submitBtn.addEventListener("click", function () {
+      errorMessage.className = "message";
+      errorMessage.textContent = "";
+
+      if (!paymentDate.value) {
+        showError("กรุณาระบุวันที่ชำระเงิน");
+        return;
+      }
+
+      if (!selectedSlip) {
+        showError("กรุณาแนบหลักฐานการโอนเงิน");
+        return;
+      }
+
+      // ยังไม่ได้เชื่อมระบบส่งข้อมูลจริง
+      showError(
+        "หน้าจอพร้อมแล้ว แต่ระบบส่งข้อมูลยังอยู่ระหว่างพัฒนา กรุณารอการเชื่อมต่อระบบ"
+      );
+    });
+  </script>
+
+</body>
+</html>
