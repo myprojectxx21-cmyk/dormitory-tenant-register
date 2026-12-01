@@ -395,10 +395,12 @@ async function initializeLIFF() {
   }
 
   try {
+    console.log("กำลังทดสอบเรียก API");
     const billsData = await fetchBills();
     console.log("รับข้อมูลบิลเรียบร้อย:", billsData);
 
   } catch (error) {
+    console.error("API ERROR:", error);
     showError("ดึงข้อมูลจาก API ไม่สำเร็จ: " + error.message);
   }
 }
