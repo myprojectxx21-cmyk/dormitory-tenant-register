@@ -295,6 +295,15 @@
       </div>
     </section>
 
+<div class="bill-row" id="pdfRow" style="display:none;">
+  <span class="bill-label">ใบแจ้งค่าหอพัก</span>
+  <span class="bill-value">
+    <a id="pdfLink" href="#" target="_blank" rel="noopener">
+      เปิดใบแจ้งค่าหอพัก (PDF)
+    </a>
+  </span>
+</div>
+    
     <section class="card">
       <h2 class="section-title">ข้อมูลการชำระเงิน</h2>
 
@@ -382,6 +391,14 @@
             maximumFractionDigits: 2
           }) + " บาท"
         : "-";
+
+        // แสดงลิงก์ PDF ของใบแจ้งค่าหอพัก
+    const pdfUrl = params.get("pdfUrl");
+
+    if (pdfUrl) {
+      document.getElementById("pdfLink").href = pdfUrl;
+      document.getElementById("pdfRow").style.display = "flex";
+    }
 
     // เลือกสลิป
     slipInput.addEventListener("change", function () {
