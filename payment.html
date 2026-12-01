@@ -260,6 +260,7 @@
       }
     }
   </style>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 </head>
 
 <body>
@@ -361,6 +362,36 @@
 
     let selectedSlip = null;
     let previewURL = null;
+
+        // เริ่มต้นเชื่อมต่อ LINE LIFF
+    let lineIDToken = null;
+
+    async function initializeLIFF() {
+      try {
+        await liff.init({
+          liffId: "2012780706-L2JF6kvC"
+        });
+
+        if (!liff.isLoggedIn()) {
+          showError("กรุณาเปิดหน้าแจ้งชำระเงินผ่าน LINE");
+          return;
+        }
+
+        lineIDToken = liff.getIDToken();
+
+        if (!lineIDToken) {
+          showError("ไม่สามารถตรวจสอบตัวตน LINE ได้");
+          return;
+        }
+
+        console.log("เชื่อมต่อ LINE LIFF สำเร็จ");
+      } catch (error) {
+        console.error("LIFF initialization error:", error);
+        showError("เชื่อมต่อ LINE ไม่สำเร็จ");
+      }
+    }
+
+    initializeLIFF();
 
     // ตั้งวันที่เริ่มต้นเป็นวันที่ปัจจุบัน
     const today = new Date();
