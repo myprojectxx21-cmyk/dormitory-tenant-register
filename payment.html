@@ -368,31 +368,41 @@
     
     let lineIDToken = null;
 
-    async function initializeLIFF() {
-      try {
-        await liff.init({
-          liffId: "2012780706-L2JF6kvC"
-        });
 
-        if (!liff.isLoggedIn()) {
-          showError("กรุณาเปิดหน้าแจ้งชำระเงินผ่าน LINE");
-          return;
-        }
+async function initializeLIFF() {
+  try {
+    await liff.init({
+      liffId: "2012780706-L2JF6kvC"
+    });
 
-        lineIDToken = liff.getIDToken();
-
-        if (!lineIDToken) {    
-          return;
-        }
-
-        console.log("เชื่อมต่อ LINE LIFF สำเร็จ");
-        const billsData = await fetchBills();
-        console.log("รับข้อมูลบิลเรียบร้อย:", billsData);
-      } catch (error) {
-        console.error("LIFF initialization error:", error);
-        showError("เชื่อมต่อ LINE ไม่สำเร็จ: " + error.message);
-      }
+    if (!liff.isLoggedIn()) {
+      showError("กรุณาเปิดหน้าแจ้งชำระเงินผ่าน LINE");
+      return;
     }
+
+    lineIDToken = liff.getIDToken();
+
+    if (!lineIDToken) {
+      showError("ไม่สามารถรับ LINE ID Token ได้");
+      return;
+    }
+
+    console.log("เชื่อมต่อ LINE LIFF สำเร็จ");
+
+  } catch (error) {
+    showError("LINE LIFF มีปัญหา: " + error.message);
+    return;
+  }
+
+  try {
+    const billsData = await fetchBills();
+    console.log("รับข้อมูลบิลเรียบร้อย:", billsData);
+
+  } catch (error) {
+    showError("ดึงข้อมูลจาก API ไม่สำเร็จ: " + error.message);
+  }
+}
+
 
         // ดึงรายการใบแจ้งค่าหอพักจาก Apps Script
     async function fetchBills() {
