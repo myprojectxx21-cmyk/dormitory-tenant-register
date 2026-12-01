@@ -378,6 +378,7 @@
     let lineIDToken = null;
 
 
+
 async function initializeLIFF() {
   try {
     await liff.init({
@@ -385,7 +386,7 @@ async function initializeLIFF() {
     });
 
     if (!liff.isLoggedIn()) {
-      showError("กรุณาเปิดหน้าแจ้งชำระเงินผ่าน LINE");  
+      showError("กรุณาเปิดหน้าแจ้งชำระเงินผ่าน LINE");
       return;
     }
 
@@ -398,21 +399,24 @@ async function initializeLIFF() {
 
     console.log("เชื่อมต่อ LINE LIFF สำเร็จ");
 
-  } catch (error) {
-    showError("LINE LIFF มีปัญหา: " + error.message);
-    return;
-  }
+    console.log("กำลังเรียกข้อมูลบิลจาก API");
 
-  try {
-    console.log("กำลังทดสอบเรียก API");
     const billsData = await fetchBills(lineIDToken);
+
     console.log("รับข้อมูลบิลเรียบร้อย:", billsData);
+
+    if (!billsData.success) {
+      throw new Error(billsData.message || "ไม่สามารถดึงข้อมูลบิลได้");
+    }
+
+    displayUnpaidBills(billsData);
 
   } catch (error) {
     console.error("API ERROR:", error);
     showError("ดึงข้อมูลจาก API ไม่สำเร็จ: " + error.message);
   }
 }
+
 
 
 // ดึงรายการใบแจ้งค่าหอพักจาก Apps Script
@@ -440,6 +444,126 @@ async function fetchBills(idToken) {
 }
     
     initializeLIFF();
+
+    
+// =======================================
+// แสดงรายการใบแจ้งค่าหอพักที่ยังไม่ชำระ
+// =======================================
+
+function displayUnpaidBills(billsData) {
+
+  const billSelect = document.getElementById("billSelect");
+
+  // ตรวจสอบว่าพบช่องเลือกบิลหรือไม่
+  if (!billSelect) {
+    throw new Error("ไม่พบช่องเลือกใบแจ้งค่าหอพัก");
+  }
+
+  // ล้างรายการเดิม
+  billSelect.innerHTML = "";
+
+  // คัดเฉพาะบิลที่ยังไม่ชำระ
+  const unpaidBills = billsData.bills.filter(bill =>
+    bill.billStatus === "ยังไม่ชำระ"
+  );
+
+  if (unpaidBills.length === 0) {
+
+    const option = document.createElement("option");
+    option.value = "";
+    option.textContent = "ไม่มีใบแจ้งค่าหอพักที่ยังไม่ชำระ";
+
+    billSelect.appendChild(option);
+    billSelect.disabled = true;
+
+    return;
+  }
+
+  billSelect.disabled = false;
+
+  // เพิ่มตัวเลือกเริ่มต้น
+  const firstOption = document.createElement("option");
+  firstOption.value = "";
+  firstOption.textContent = "กรุณาเลือกใบแจ้งค่าหอพัก";
+
+  billSelect.appendChild(firstOption);
+
+  // เพิ่มรายการบิลลงในช่องเลือก
+  unpaidBills.forEach((bill, index) => {
+
+    const option = document.createElement("option");
+
+    option.value = String(index);
+
+    option.textContent =
+      bill.billingMonth + " | " +
+      Number(bill.totalAmount).toLocaleString("th-TH") +
+      " บาท";
+
+    billSelect.appendChild(option);
+
+  });
+
+  // เก็บรายการบิลไว้ใช้งานเมื่อเลือก
+  window.unpaidBillsForPayment = unpaidBills;
+
+  // เมื่อผู้เช่าเลือกบิล
+  billSelect.addEventListener("change", function () {
+
+    const selectedIndex = this.value;
+
+    if (selectedIndex === "") {
+
+      window.selectedBillForPayment = null;
+
+      document.getElementById("billID").textContent = "-";
+      document.getElementById("billingMonth").textContent = "-";
+      document.getElementById("roomNumber").textContent = "-";
+      document.getElementById("totalAmount").textContent = "-";
+
+      document.getElementById("pdfRow").style.display = "none";
+
+      return;
+    }
+
+    const bill = window.unpaidBillsForPayment[
+      Number(selectedIndex)
+    ];
+
+    window.selectedBillForPayment = bill;
+
+    // แสดงรายละเอียดบิล
+    document.getElementById("billID").textContent =
+      bill.billId;
+
+    document.getElementById("billingMonth").textContent =
+      bill.billingMonth;
+
+    document.getElementById("roomNumber").textContent =
+      billsData.tenant.roomId;
+
+    document.getElementById("totalAmount").textContent =
+      Number(bill.totalAmount).toLocaleString("th-TH", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }) + " บาท";
+
+    // แสดงลิงก์ PDF หากมี
+    if (bill.pdfLink) {
+
+      document.getElementById("pdfLink").href = bill.pdfLink;
+      document.getElementById("pdfRow").style.display = "flex";
+
+    } else {
+
+      document.getElementById("pdfRow").style.display = "none";
+
+    }
+
+  });
+
+}
+
 
     // ตั้งวันที่เริ่มต้นเป็นวันที่ปัจจุบัน
     const today = new Date();
