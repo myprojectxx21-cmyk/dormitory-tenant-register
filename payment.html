@@ -272,29 +272,38 @@
       <p>ส่งหลักฐานการชำระค่าหอพัก</p>
     </header>
 
-    <section class="card">
-      <h2 class="section-title">รายละเอียดใบแจ้งค่าหอพัก</h2>
+    
+<section class="card">
+  <h2 class="section-title">รายละเอียดใบแจ้งค่าหอพัก</h2>
 
-      <div class="bill-row">
-        <span class="bill-label">เลขที่ใบแจ้ง</span>
-        <span class="bill-value" id="billID">-</span>
-      </div>
+  <div style="margin-bottom:22px;">
+    <label for="billSelect">เลือกใบแจ้งค่าหอพัก</label>
+    <select id="billSelect" required>
+      <option value="">กำลังโหลดรายการใบแจ้งค่าหอพัก...</option>
+    </select>
+  </div>
 
-      <div class="bill-row">
-        <span class="bill-label">เดือนที่เรียกเก็บ</span>
-        <span class="bill-value" id="billingMonth">-</span>
-      </div>
+  <div class="bill-row">
+    <span class="bill-label">เลขที่ใบแจ้ง</span>
+    <span class="bill-value" id="billID">-</span>
+  </div>
 
-      <div class="bill-row">
-        <span class="bill-label">ห้องพัก</span>
-        <span class="bill-value" id="roomNumber">-</span>
-      </div>
+  <div class="bill-row">
+    <span class="bill-label">เดือนที่เรียกเก็บ</span>
+    <span class="bill-value" id="billingMonth">-</span>
+  </div>
 
-      <div class="amount-box">
-        <div class="amount-label">ยอดที่ต้องชำระ</div>
-        <div class="amount" id="totalAmount">-</div>
-      </div>
-    </section>
+  <div class="bill-row">
+    <span class="bill-label">ห้องพัก</span>
+    <span class="bill-value" id="roomNumber">-</span>
+  </div>
+
+  <div class="amount-box">
+    <div class="amount-label">ยอดที่ต้องชำระ</div>
+    <div class="amount" id="totalAmount">-</div>
+  </div>
+</section>
+
 
 <div class="bill-row" id="pdfRow" style="display:none;">
   <span class="bill-label">ใบแจ้งค่าหอพัก</span>
