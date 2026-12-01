@@ -396,7 +396,7 @@ async function initializeLIFF() {
 
   try {
     console.log("กำลังทดสอบเรียก API");
-    const billsData = await fetchBills();
+    const billsData = await fetchBills(lineIDToken);
     console.log("รับข้อมูลบิลเรียบร้อย:", billsData);
 
   } catch (error) {
@@ -407,44 +407,24 @@ async function initializeLIFF() {
 
 
 // ดึงรายการใบแจ้งค่าหอพักจาก Apps Script
-async function fetchBills() {
-  if (!lineIDToken) {
+async function fetchBills(idToken) {
+  if (!idToken) {
     throw new Error("ไม่พบ LINE ID Token");
   }
 
-  let response;
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify({
+      action: "getBills",
+      idToken: idToken
+    })
+  });
 
-  // ขั้นที่ 1: ตรวจการส่งคำขอ
-  try {
-    response = await fetch(API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8"
-      },
-      body: JSON.stringify({
-        action: "getBills",
-        idToken: lineIDToken
-      })
-    });
-  } catch (error) {
-    throw new Error(
-      "ขั้นส่งคำขอ: " + error.name + " / " + error.message
-    );
-  }
+  const result = await response.json();
 
-  // ขั้นที่ 2: ตรวจการอ่านคำตอบ
-  let result;
-
-  try {
-    result = await response.json();
-  } catch (error) {
-    throw new Error(
-      "ขั้นอ่านคำตอบ: HTTP " + response.status +
-      " / " + error.message
-    );
-  }
-
-  console.log("HTTP Status:", response.status);
   console.log("ข้อมูลบิลจาก API:", result);
 
   return result;
