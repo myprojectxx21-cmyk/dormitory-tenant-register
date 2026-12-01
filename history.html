@@ -252,6 +252,27 @@ body {
   padding: 25px 10px;
 }
 
+  .search-box {
+  margin-bottom: 20px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #E8D5DC;
+  border-radius: 14px;
+  background: white;
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+  box-shadow: var(--shadow);
+}
+
+.search-box input:focus {
+  border-color: var(--rose);
+  box-shadow: 0 0 0 3px rgba(183, 110, 132, .12);
+}
+  
 @media (max-width: 600px) {
   .container {
     padding: 15px;
@@ -326,11 +347,19 @@ body {
 
   <div class="section-title">รายการใบแจ้งค่าหอพัก</div>
 
-  <div class="filters">
-    <button class="filter-btn active" data-filter="all">ทั้งหมด</button>
-    <button class="filter-btn" data-filter="unpaid">ค้างชำระ</button>
-    <button class="filter-btn" data-filter="paid">ชำระแล้ว</button>
-  </div>
+<div class="filters">
+  <button class="filter-btn active" data-filter="all">ทั้งหมด</button>
+  <button class="filter-btn" data-filter="unpaid">ค้างชำระ</button>
+  <button class="filter-btn" data-filter="paid">ชำระแล้ว</button>
+</div>
+
+<div class="search-box">
+  <input
+    type="search"
+    id="monthSearch"
+    placeholder="ค้นหาเดือน หรือ ปี พ.ศ. เช่น พฤศจิกายน 2569"
+  >
+</div>
 
   <div id="billList">
     <div class="loading">กำลังโหลดข้อมูล...</div>
@@ -394,16 +423,13 @@ async function fetchBills(idToken) {
   }
 
   bills = extractBills(result);
-
   renderSummary();
   renderBills();
 }
 
 function extractBills(result) {
   if (Array.isArray(result)) return result;
-
   if (Array.isArray(result.bills)) return result.bills;
-
   if (Array.isArray(result.data)) return result.data;
 
   if (result.data && Array.isArray(result.data.bills)) {
@@ -457,7 +483,6 @@ function formatMonth(value) {
   if (!value) return "-";
 
   const text = String(value);
-
   const match = text.match(/^(\d{4})-(\d{1,2})$/);
 
   if (match) {
@@ -489,9 +514,7 @@ function formatDueDate(value) {
 
   const text = String(value);
 
-  const match = text.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-
-  if (match) {
+  if (/^\d{2}\/\d{2}\/\d{4}$/.test(text)) {
     return text;
   }
 
@@ -542,10 +565,29 @@ function renderSummary() {
 
 function renderBills() {
   const list = document.getElementById("billList");
+  const searchText = document.getElementById("monthSearch").value
+    .trim()
+    .toLowerCase();
 
   let filtered = bills.filter(bill => {
-    if (currentFilter === "all") return true;
-    return getStatus(bill) === currentFilter;
+    const matchesFilter =
+      currentFilter === "all" ||
+      getStatus(bill) === currentFilter;
+
+    const month = getValue(bill, [
+      "BillingMonth",
+      "billingMonth"
+    ], "");
+
+    const thaiMonth = formatMonth(month).toLowerCase();
+    const rawMonth = String(month).toLowerCase();
+
+    const matchesSearch =
+      !searchText ||
+      thaiMonth.includes(searchText) ||
+      rawMonth.includes(searchText);
+
+    return matchesFilter && matchesSearch;
   });
 
   filtered.sort((a, b) => {
@@ -555,7 +597,8 @@ function renderBills() {
   });
 
   if (filtered.length === 0) {
-    list.innerHTML = '<div class="empty">ไม่พบรายการใบแจ้งค่าหอพัก</div>';
+    list.innerHTML =
+      '<div class="empty">ไม่พบรายการใบแจ้งค่าหอพักที่ตรงกับการค้นหา</div>';
     return;
   }
 
@@ -565,10 +608,14 @@ function renderBills() {
     const amount = getAmount(bill);
     const status = getStatus(bill);
     const dueDate = getValue(bill, ["DueDate", "dueDate"], "");
+
     const pdf = getValue(bill, [
       "PDFUrl",
       "PdfUrl",
       "pdfUrl",
+      "PDFLink",
+      "PdfLink",
+      "InvoicePDFUrl",
       "DocumentUrl",
       "documentUrl"
     ], "");
@@ -603,15 +650,22 @@ function renderBills() {
                href="${escapeHTML(pdf)}"
                target="_blank"
                rel="noopener">
-               เปิดใบแจ้งค่าหอพัก
+               เปิดใบแจ้งค่าหอพัก PDF
              </a>`
-          : ""
+          : `<div class="bill-info">
+               <span>เอกสาร PDF</span>
+               <span>ยังไม่มีลิงก์เอกสาร</span>
+             </div>`
         }
 
       </div>
     `;
   }).join("");
 }
+
+document.getElementById("monthSearch").addEventListener("input", () => {
+  renderBills();
+});
 
 document.querySelectorAll(".filter-btn").forEach(button => {
   button.addEventListener("click", () => {
