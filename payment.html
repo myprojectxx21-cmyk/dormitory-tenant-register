@@ -392,6 +392,35 @@
       }
     }
 
+        // ดึงรายการใบแจ้งค่าหอพักจาก Apps Script
+    async function fetchBills() {
+      if (!lineIDToken) {
+        throw new Error("ไม่พบ LINE ID Token");
+      }
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify({
+            action: "getBills",
+            idToken: lineIDToken
+          })
+        });
+
+        const result = await response.json();
+
+        console.log("ข้อมูลบิลจาก API:", result);
+
+        return result;
+      } catch (error) {
+        console.error("ดึงข้อมูลบิลไม่สำเร็จ:", error);
+        throw error;
+      }
+    }
+    
     initializeLIFF();
 
     // ตั้งวันที่เริ่มต้นเป็นวันที่ปัจจุบัน
