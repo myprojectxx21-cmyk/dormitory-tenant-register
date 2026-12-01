@@ -364,6 +364,8 @@
     let previewURL = null;
 
         // เริ่มต้นเชื่อมต่อ LINE LIFF
+    const API_URL = "https://script.google.com/macros/s/AKfycbzLZPf-QHhwFNU5onw8Vtoy6rwEvR6qJ8UfW36jX6zSI8b9ujoEaGtt5_Ai1jP8hpCWHg/exec"; 
+    
     let lineIDToken = null;
 
     async function initializeLIFF() {
@@ -379,8 +381,7 @@
 
         lineIDToken = liff.getIDToken();
 
-        if (!lineIDToken) {
-          showError("ไม่สามารถตรวจสอบตัวตน LINE ได้");
+        if (!lineIDToken) {    
           return;
         }
 
