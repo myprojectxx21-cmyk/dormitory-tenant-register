@@ -406,34 +406,49 @@ async function initializeLIFF() {
 }
 
 
-        // ดึงรายการใบแจ้งค่าหอพักจาก Apps Script
-    async function fetchBills() {
-      if (!lineIDToken) {
-        throw new Error("ไม่พบ LINE ID Token");
-      }
+// ดึงรายการใบแจ้งค่าหอพักจาก Apps Script
+async function fetchBills() {
+  if (!lineIDToken) {
+    throw new Error("ไม่พบ LINE ID Token");
+  }
 
-      try {
-        const response = await fetch(API_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "text/plain;charset=utf-8"
-          },
-          body: JSON.stringify({
-            action: "getBills",
-            idToken: lineIDToken
-          })
-        });
+  let response;
 
-        const result = await response.json();
+  // ขั้นที่ 1: ตรวจการส่งคำขอ
+  try {
+    response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "getBills",
+        idToken: lineIDToken
+      })
+    });
+  } catch (error) {
+    throw new Error(
+      "ขั้นส่งคำขอ: " + error.name + " / " + error.message
+    );
+  }
 
-        console.log("ข้อมูลบิลจาก API:", result);
+  // ขั้นที่ 2: ตรวจการอ่านคำตอบ
+  let result;
 
-        return result;
-      } catch (error) {
-        console.error("ดึงข้อมูลบิลไม่สำเร็จ:", error);
-        throw error;
-      }
-    }
+  try {
+    result = await response.json();
+  } catch (error) {
+    throw new Error(
+      "ขั้นอ่านคำตอบ: HTTP " + response.status +
+      " / " + error.message
+    );
+  }
+
+  console.log("HTTP Status:", response.status);
+  console.log("ข้อมูลบิลจาก API:", result);
+
+  return result;
+}
     
     initializeLIFF();
 
