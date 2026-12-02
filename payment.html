@@ -759,26 +759,91 @@ function convertSlipToBase64(file) {
 }
 
 
-    // ตรวจสอบข้อมูลก่อนส่ง
-    submitBtn.addEventListener("click", function () {
-      errorMessage.className = "message";
-      errorMessage.textContent = "";
 
-      if (!paymentDate.value) {
-        showError("กรุณาระบุวันที่ชำระเงิน");
-        return;
-      }
+submitBtn.addEventListener("click", async function () {
 
-      if (!selectedSlip) {
-        showError("กรุณาแนบหลักฐานการโอนเงิน");
-        return;
-      }
+  errorMessage.className = "message";
+  errorMessage.textContent = "";
 
-      // ยังไม่ได้เชื่อมระบบส่งข้อมูลจริง
-      showError(
-        "หน้าจอพร้อมแล้ว แต่ระบบส่งข้อมูลยังอยู่ระหว่างพัฒนา กรุณารอการเชื่อมต่อระบบ"
-      );
+  const bill = window.selectedBillForPayment;
+
+  // 1. ตรวจสอบบิล
+  if (!bill) {
+    showError("กรุณาเลือกใบแจ้งค่าหอพัก");
+    return;
+  }
+
+  // 2. ตรวจสอบวันที่
+  if (!paymentDate.value) {
+    showError("กรุณาระบุวันที่ชำระเงิน");
+    return;
+  }
+
+  // 3. ตรวจสอบรูปสลิป
+  if (!selectedSlip) {
+    showError("กรุณาแนบหลักฐานการโอนเงิน");
+    return;
+  }
+
+  // 4. ตรวจสอบ LINE ID Token
+  if (!lineIDToken) {
+    showError("ไม่พบข้อมูล LINE กรุณาเปิดหน้าเว็บผ่าน LINE ใหม่อีกครั้ง");
+    return;
+  }
+
+  try {
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "กำลังส่งข้อมูล...";
+
+    // 5. แปลงรูปสลิปเป็น Base64
+    const slipBase64 = await convertSlipToBase64(selectedSlip);
+
+    // 6. เตรียมข้อมูลส่ง API
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "submitPayment",
+        idToken: lineIDToken,
+        billId: bill.billId,
+        paymentDate: paymentDate.value,
+        slipBase64: slipBase64,
+        mimeType: selectedSlip.type
+      })
     });
+
+    // 7. อ่านผลตอบกลับ
+    const result = await response.json();
+
+    if (!result.success) {
+      throw new Error(result.message || "ไม่สามารถแจ้งชำระเงินได้");
+    }
+
+    // 8. แจ้งผลสำเร็จ
+    errorMessage.className = "message success";
+    errorMessage.textContent =
+      "แจ้งชำระเงินเรียบร้อยแล้ว กรุณารอเจ้าของหอพักตรวจสอบ";
+
+    console.log("แจ้งชำระสำเร็จ:", result);
+
+    // ป้องกันการส่งซ้ำจากปุ่มเดิม
+    submitBtn.textContent = "ส่งแจ้งชำระแล้ว";
+
+  } catch (error) {
+
+    console.error("SUBMIT PAYMENT ERROR:", error);
+    showError(error.message);
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "แจ้งชำระเงิน";
+
+  }
+
+});
+
   </script>
 
 </body>
