@@ -729,6 +729,36 @@ function displayUnpaidBills(billsData) {
       errorMessage.className = "message error";
     }
 
+    
+// =======================================
+// แปลงรูปสลิปเป็น Base64
+// =======================================
+
+function convertSlipToBase64(file) {
+
+  return new Promise((resolve, reject) => {
+
+    const reader = new FileReader();
+
+    reader.onload = function () {
+
+      const base64 = reader.result.split(",")[1];
+
+      resolve(base64);
+
+    };
+
+    reader.onerror = function () {
+      reject(new Error("ไม่สามารถอ่านไฟล์รูปสลิปได้"));
+    };
+
+    reader.readAsDataURL(file);
+
+  });
+
+}
+
+
     // ตรวจสอบข้อมูลก่อนส่ง
     submitBtn.addEventListener("click", function () {
       errorMessage.className = "message";
