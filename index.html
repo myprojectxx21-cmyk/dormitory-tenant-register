@@ -4,27 +4,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dormitory Billing - Registration</title>
+  <meta name="theme-color" content="#762C46">
+  <title>ลงทะเบียนผู้เช่า | Dormitory Billing</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 
   <style>
     :root {
-      --burgundy: #563344;
-      --burgundy-dark: #402432;
-      --burgundy-light: #754b60;
-      --rose: #a97889;
-      --rose-soft: #f4e9ed;
-      --background: #faf6f5;
-      --white: #ffffff;
-      --text: #563344;
-      --muted: #987f89;
-      --border: #eadde1;
-      --line-green: #06c755;
-      --success: #34785a;
-      --success-bg: #edf7f0;
-      --error: #a13d4b;
-      --error-bg: #fbefef;
+      --primary: #762C46;
+      --primary-light: #9A526C;
+      --background: #FFF7F8;
+      --white: #FFFFFF;
+      --text: #593344;
+      --muted: #967487;
+      --border: #F0DDE3;
+      --soft: #FFF3F6;
+      --success: #34785A;
+      --success-bg: #EDF7F0;
+      --error: #A13D4B;
+      --error-bg: #FBEFEF;
+      --shadow: 0 8px 24px rgba(89, 51, 68, 0.07);
     }
 
     * {
@@ -32,235 +35,370 @@
     }
 
     body {
-      font-family: Arial, sans-serif;
+      font-family: 'Prompt', sans-serif;
       background: var(--background);
-      margin: 0;
-      padding: 30px 18px;
       color: var(--text);
+      margin: 0;
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      padding: 28px 16px 40px;
     }
 
     .container {
       width: 100%;
-      max-width: 460px;
-      margin: auto;
-      background: var(--white);
-      padding: 38px 34px;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      box-shadow: 0 12px 35px rgba(86, 51, 68, 0.09);
+      max-width: 480px;
+      margin: 0 auto;
     }
 
-    .brand {
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #762C46, #9A526C);
+      color: white;
+      border-radius: 22px;
+      padding: 27px 22px;
       text-align: center;
-      margin-bottom: 28px;
+      box-shadow: 0 9px 22px rgba(118, 44, 70, 0.18);
+      margin-bottom: 20px;
     }
 
-    .logo {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 16px;
+    .header-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.16);
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 20px;
-      background: var(--rose-soft);
-      font-size: 34px;
+      margin: 0 auto 14px;
+      font-size: 29px;
     }
 
-    .brand-label {
-      color: var(--rose);
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 1.5px;
-      margin-bottom: 9px;
+    .header-label {
+      font-size: 10px;
+      letter-spacing: 1.6px;
+      opacity: 0.82;
+      margin-bottom: 7px;
+      font-weight: 400;
     }
 
-    h1 {
-      text-align: center;
-      font-size: 25px;
-      margin: 0 0 10px;
-      color: var(--burgundy);
+    .header h1 {
+      font-size: 23px;
+      font-weight: 600;
+      margin: 0 0 7px;
     }
 
-    .subtitle {
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
+    .header p {
+      font-size: 12px;
       line-height: 1.8;
-      margin-bottom: 25px;
+      opacity: 0.9;
+      margin: 0;
+      font-weight: 300;
+    }
+
+    /* General cards */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 17px;
+    }
+
+    .section-icon {
+      width: 37px;
+      height: 37px;
+      border-radius: 12px;
+      background: var(--soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .section-heading h2 {
+      color: var(--primary);
+      font-size: 16px;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .section-description {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+      margin: -7px 0 17px;
+    }
+
+    /* LINE profile */
+    .line-profile {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      background: #FFF8FA;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .profile-image {
+      width: 49px;
+      height: 49px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #F0DDE3;
+      flex-shrink: 0;
+    }
+
+    .profile-placeholder {
+      width: 49px;
+      height: 49px;
+      border-radius: 50%;
+      background: #F0DDE3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      flex-shrink: 0;
+    }
+
+    .profile-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .profile-label {
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 3px;
+    }
+
+    .profile-name {
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    .connected-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--success);
+      background: var(--success-bg);
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-size: 10px;
+      margin-top: 5px;
+    }
+
+    /* Form */
+    .field {
+      margin-bottom: 17px;
     }
 
     label {
       display: block;
-      margin-top: 18px;
-      margin-bottom: 9px;
+      color: var(--text);
       font-size: 13px;
-      font-weight: bold;
-      color: var(--burgundy);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .required {
+      color: var(--error);
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 17px;
+      pointer-events: none;
     }
 
     input {
       width: 100%;
-      padding: 14px 15px;
+      padding: 13px 14px 13px 43px;
       border: 1px solid var(--border);
-      border-radius: 11px;
-      background: #fffdfc;
+      border-radius: 12px;
+      background: #FFFCFD;
       color: var(--text);
-      font-size: 15px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 14px;
       outline: none;
-      transition: 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     input:focus {
-      border-color: var(--rose);
-      box-shadow: 0 0 0 3px rgba(169, 120, 137, 0.12);
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(154, 82, 108, 0.10);
     }
 
     input::placeholder {
-      color: #b6a5ab;
+      color: #B9A5AE;
+      font-size: 12px;
     }
 
-    input:disabled {
-      background: #f8f4f5;
+    .field-hint {
       color: var(--muted);
+      font-size: 11px;
+      line-height: 1.7;
+      margin-top: 6px;
     }
 
+    /* Buttons */
     button {
       width: 100%;
-      padding: 15px;
-      margin-top: 20px;
       border: none;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: bold;
+      border-radius: 15px;
+      padding: 15px 16px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
       cursor: pointer;
       transition: 0.2s;
     }
 
-    .login-btn {
-      background: var(--line-green);
+    .primary-btn {
+      background: var(--primary);
       color: white;
+      box-shadow: 0 5px 13px rgba(118, 44, 70, 0.17);
     }
 
-    .login-btn:hover {
-      filter: brightness(0.95);
+    .primary-btn:hover:not(:disabled) {
+      background: #632239;
+      transform: translateY(-1px);
     }
 
-    .register-btn {
-      background: var(--burgundy);
+    .line-btn {
+      background: #06C755;
       color: white;
-    }
-
-    .register-btn:hover {
-      background: var(--burgundy-dark);
+      margin-top: 17px;
     }
 
     button:disabled {
-      background: #b9aab0;
+      background: #C7B8BE;
+      box-shadow: none;
       cursor: not-allowed;
+      transform: none;
     }
 
-    #registrationForm {
-      margin-top: 28px;
-    }
-
-    .section-title {
-      font-size: 15px;
-      font-weight: bold;
-      color: var(--burgundy);
-      margin-bottom: 15px;
-    }
-
-    .line-info {
-      background: var(--rose-soft);
-      padding: 16px;
-      border-radius: 12px;
-      margin-top: 20px;
-    }
-
-    .line-info p {
-      margin: 0 0 9px;
-      font-size: 13px;
-      color: var(--burgundy);
-    }
-
-    .line-info input {
-      background: white;
-    }
-
-    #loginSuccess {
-      color: var(--success);
-      margin-top: 10px;
-      font-size: 13px;
-    }
-
-    #statusMessage {
-      text-align: center;
-      margin-top: 22px;
-      padding: 13px;
-      border-radius: 10px;
-      background: #faf6f7;
+    /* Status */
+    .status-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: 13px;
+      background: #FFF3F6;
       color: var(--muted);
-      font-size: 13px;
-      line-height: 1.7;
+      font-size: 12px;
+      line-height: 1.8;
+      margin-top: 16px;
     }
 
-    #statusMessage.success {
+    .status-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .status-box.success {
       background: var(--success-bg);
       color: var(--success);
     }
 
-    #statusMessage.error {
+    .status-box.error {
       background: var(--error-bg);
       color: var(--error);
     }
 
-    .registered-info {
+    /* Registered */
+    .registered-card {
       display: none;
-      margin-top: 22px;
-      padding: 18px;
-      border: 1px solid #dcece1;
-      border-radius: 12px;
-      background: var(--success-bg);
-      color: var(--success);
       text-align: center;
-      font-size: 14px;
-      line-height: 1.8;
+      background: var(--success-bg);
+      border: 1px solid #D6E9DC;
+      border-radius: 17px;
+      padding: 22px 17px;
+      margin-bottom: 16px;
+    }
+
+    .registered-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 25px;
+      margin: 0 auto 12px;
+    }
+
+    .registered-title {
+      color: var(--success);
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .registered-description {
+      color: #638875;
+      font-size: 12px;
     }
 
     .registered-room {
-      font-size: 23px;
-      font-weight: bold;
-      margin-top: 5px;
+      color: var(--success);
+      font-size: 27px;
+      font-weight: 600;
+      margin-top: 10px;
     }
 
+    /* Footer */
     .footer {
-      margin-top: 26px;
       text-align: center;
-      color: #b09da4;
-      font-size: 11px;
-      letter-spacing: 0.5px;
+      color: #B49DA7;
+      font-size: 10px;
+      letter-spacing: 1px;
+      padding: 10px 0 0;
     }
 
     .hidden {
       display: none !important;
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 380px) {
       body {
-        padding: 20px 14px;
+        padding: 18px 12px 30px;
       }
 
-      .container {
-        padding: 30px 22px;
+      .header {
+        padding: 23px 17px;
       }
 
-      h1 {
-        font-size: 22px;
+      .header h1 {
+        font-size: 21px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .registered-room {
+        font-size: 25px;
       }
     }
   </style>
@@ -268,68 +406,112 @@
 
 <body>
 
-  <div class="container">
+  <main class="container">
 
-    <div class="brand">
-      <div class="logo">🏠</div>
-
-      <div class="brand-label">
-        DORMITORY MANAGEMENT SYSTEM
-      </div>
-
-      <h1>Dormitory Billing</h1>
-
-      <p class="subtitle">
-        ยินดีต้อนรับสู่ระบบลงทะเบียนผู้เช่าหอพัก
+    <header class="header">
+      <div class="header-icon">🏠</div>
+      <div class="header-label">DORMITORY MANAGEMENT SYSTEM</div>
+      <h1>ลงทะเบียนผู้เช่า</h1>
+      <p>
+        เชื่อมต่อบัญชี LINE กับข้อมูลผู้เช่าหอพัก
         <br>
-        เชื่อมต่อบัญชี LINE เพื่อใช้งานระบบแจ้งค่าหอพัก
+        เพื่อรับข่าวสารและใช้บริการของหอพัก
       </p>
-    </div>
+    </header>
 
-    <button
-      id="lineLoginButton"
-      class="login-btn"
-      type="button"
-      onclick="loginWithLine()"
-    >
-      เข้าสู่ระบบด้วย LINE
-    </button>
+    <!-- LINE Login -->
+    <section class="card" id="lineSection">
 
-    <div id="lineInfo" class="line-info hidden">
-      <p><strong>ชื่อบัญชี LINE</strong></p>
-      <input type="text" id="lineDisplayName" disabled>
-      <p id="loginSuccess">✓ เชื่อมต่อ LINE สำเร็จ</p>
-    </div>
-
-    <form id="registrationForm" class="hidden">
-
-      <div class="section-title">
-        ข้อมูลสำหรับลงทะเบียน
+      <div class="section-heading">
+        <div class="section-icon">💬</div>
+        <h2>บัญชี LINE ของคุณ</h2>
       </div>
 
-      <label for="roomNumber">เลขห้องพัก</label>
-      <input
-        type="text"
-        id="roomNumber"
-        placeholder="เช่น R106"
-        autocomplete="off"
-        required
-      >
+      <div id="lineProfile" class="line-profile hidden">
+        <img id="linePicture" class="profile-image hidden" alt="LINE Profile">
+        <div id="profilePlaceholder" class="profile-placeholder">👤</div>
 
-      <label for="phoneNumber">เบอร์โทรศัพท์</label>
-      <input
-        type="tel"
-        id="phoneNumber"
-        placeholder="กรอกเบอร์โทรศัพท์ที่แจ้งไว้กับหอพัก"
-        inputmode="numeric"
-        maxlength="10"
-        autocomplete="tel"
-        required
+        <div class="profile-details">
+          <div class="profile-label">ชื่อบัญชี LINE</div>
+          <div class="profile-name" id="lineDisplayName">-</div>
+          <div class="connected-badge">
+            <span>✓</span>
+            เชื่อมต่อ LINE แล้ว
+          </div>
+        </div>
+      </div>
+
+      <button
+        id="lineLoginButton"
+        class="line-btn"
+        type="button"
+        onclick="loginWithLine()"
       >
+        เข้าสู่ระบบด้วย LINE
+      </button>
+
+    </section>
+
+    <!-- Registration Form -->
+    <form id="registrationForm" class="card hidden">
+
+      <div class="section-heading">
+        <div class="section-icon">📝</div>
+        <h2>ข้อมูลสำหรับลงทะเบียน</h2>
+      </div>
+
+      <p class="section-description">
+        กรุณากรอกข้อมูลให้ตรงกับข้อมูลที่แจ้งไว้กับผู้ดูแลหอพัก
+        เพื่อยืนยันตัวตนของคุณ
+      </p>
+
+      <div class="field">
+        <label for="roomNumber">
+          หมายเลขห้องพัก <span class="required">*</span>
+        </label>
+
+        <div class="input-wrap">
+          <span class="input-icon">🚪</span>
+          <input
+            type="text"
+            id="roomNumber"
+            placeholder="เช่น R106"
+            autocomplete="off"
+            required
+          >
+        </div>
+
+        <div class="field-hint">
+          กรอกหมายเลขห้องพักตามที่ได้รับจากหอพัก
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="phoneNumber">
+          เบอร์โทรศัพท์ <span class="required">*</span>
+        </label>
+
+        <div class="input-wrap">
+          <span class="input-icon">📱</span>
+          <input
+            type="tel"
+            id="phoneNumber"
+            placeholder="กรอกเบอร์โทรศัพท์ 10 หลัก"
+            inputmode="numeric"
+            maxlength="10"
+            autocomplete="tel"
+            required
+          >
+        </div>
+
+        <div class="field-hint">
+          ใช้เบอร์โทรศัพท์ที่แจ้งไว้กับผู้ดูแลหอพัก
+        </div>
+      </div>
 
       <button
         type="submit"
-        class="register-btn"
+        class="primary-btn"
         id="registerButton"
         disabled
       >
@@ -338,24 +520,37 @@
 
     </form>
 
-    <div id="registeredInfo" class="registered-info">
-      ✓ บัญชี LINE ของคุณลงทะเบียนเรียบร้อยแล้ว
-      <div>ห้องพัก</div>
+    <!-- Registered Success -->
+    <section id="registeredInfo" class="registered-card">
+      <div class="registered-icon">✓</div>
+      <div class="registered-title">ลงทะเบียนเรียบร้อยแล้ว</div>
+      <div class="registered-description">
+        บัญชี LINE ของคุณเชื่อมต่อกับข้อมูลผู้เช่าแล้ว
+      </div>
+      <div class="registered-description" style="margin-top:12px;">
+        หมายเลขห้องพัก
+      </div>
       <div class="registered-room" id="registeredRoom"></div>
+    </section>
+
+    <!-- Status -->
+    <div
+      id="statusMessage"
+      class="status-box"
+      role="status"
+      aria-live="polite"
+    >
+      <span class="status-icon">⏳</span>
+      <span id="statusText">กำลังตรวจสอบการเชื่อมต่อ LINE...</span>
     </div>
 
-    <p id="statusMessage">
-      กำลังตรวจสอบการเชื่อมต่อ LINE...
-    </p>
-
-    <div class="footer">
+    <footer class="footer">
       DORMITORY BILLING SYSTEM
-    </div>
+    </footer>
 
-  </div>
+  </main>
 
   <script>
-
     // LIFF ID สำหรับลงทะเบียน
     const LIFF_ID = "2012780706-TbXq1mRS";
 
@@ -369,6 +564,9 @@
     const statusMessage =
       document.getElementById("statusMessage");
 
+    const statusText =
+      document.getElementById("statusText");
+
     const registrationForm =
       document.getElementById("registrationForm");
 
@@ -376,19 +574,16 @@
       document.getElementById("registerButton");
 
     function showStatus(message, type = "") {
-
-      statusMessage.textContent = message;
-      statusMessage.className = "";
+      statusText.textContent = message;
+      statusMessage.className = "status-box";
 
       if (type) {
         statusMessage.classList.add(type);
       }
-
     }
 
     // ส่งข้อมูลไปยัง Registration API
     async function callRegistrationAPI(data) {
-
       const response = await fetch(API_URL, {
         method: "POST",
         redirect: "follow",
@@ -419,15 +614,37 @@
       return result;
     }
 
+    // แสดงข้อมูลโปรไฟล์ LINE
+    function showLineProfile(profile) {
+      document.getElementById("lineDisplayName").textContent =
+        profile.displayName || "ผู้ใช้งาน LINE";
+
+      const picture = document.getElementById("linePicture");
+      const placeholder = document.getElementById("profilePlaceholder");
+
+      if (profile.pictureUrl) {
+        picture.src = profile.pictureUrl;
+        picture.classList.remove("hidden");
+        placeholder.classList.add("hidden");
+      } else {
+        picture.classList.add("hidden");
+        placeholder.classList.remove("hidden");
+      }
+
+      document.getElementById("lineProfile")
+        .classList.remove("hidden");
+
+      document.getElementById("lineLoginButton")
+        .classList.add("hidden");
+    }
+
     // ตรวจสอบสถานะการลงทะเบียน
     async function checkRegistration() {
-
       showStatus("กำลังตรวจสอบสถานะการลงทะเบียน...");
 
       registrationForm.classList.add("hidden");
 
       try {
-
         const result = await callRegistrationAPI({
           action: "checkRegistration",
           idToken: currentIdToken
@@ -440,14 +657,11 @@
         }
 
         if (result.registered === true) {
-
           if (result.active === false) {
-
             showStatus(
-              "บัญชี LINE นี้ผูกกับข้อมูลผู้เช่าแล้ว แต่ไม่ได้อยู่ในสถานะกำลังเช่า",
+              "บัญชี LINE นี้ผูกกับข้อมูลผู้เช่าแล้ว แต่ไม่ได้อยู่ในสถานะกำลังเช่า กรุณาติดต่อผู้ดูแลหอพัก",
               "error"
             );
-
             return;
           }
 
@@ -463,35 +677,27 @@
           );
 
         } else {
-
           registrationForm.classList.remove("hidden");
-
           registerButton.disabled = false;
 
           showStatus(
-            "ยังไม่ได้ลงทะเบียน กรุณากรอกเลขห้องและเบอร์โทรศัพท์"
+            "ยังไม่ได้ลงทะเบียน กรุณากรอกหมายเลขห้องและเบอร์โทรศัพท์"
           );
-
         }
 
       } catch (error) {
-
         console.error("Check Registration Error:", error);
 
         showStatus(
           "ไม่สามารถตรวจสอบสถานะได้: " + error.message,
           "error"
         );
-
       }
-
     }
 
     // เริ่มต้นเชื่อมต่อ LIFF
     async function initializeLiff() {
-
       try {
-
         showStatus("กำลังเชื่อมต่อ LINE...");
 
         await liff.init({
@@ -499,11 +705,9 @@
         });
 
         if (liff.isLoggedIn()) {
-
           const profile = await liff.getProfile();
 
-          document.getElementById("lineDisplayName").value =
-            profile.displayName;
+          showLineProfile(profile);
 
           currentIdToken = liff.getIDToken();
 
@@ -513,51 +717,43 @@
             );
           }
 
-          document.getElementById("lineInfo")
-            .classList.remove("hidden");
-
-          document.getElementById("lineLoginButton")
-            .classList.add("hidden");
-
           await checkRegistration();
 
         } else {
-
           registrationForm.classList.add("hidden");
 
           showStatus(
             "กรุณาเข้าสู่ระบบด้วย LINE ก่อนลงทะเบียน"
           );
-
         }
 
       } catch (error) {
-
         console.error("LIFF Error:", error);
 
         showStatus(
           "ไม่สามารถเชื่อมต่อ LINE ได้: " + error.message,
           "error"
         );
-
       }
-
     }
 
     // เข้าสู่ระบบด้วย LINE
     function loginWithLine() {
-
-      if (!liff.isLoggedIn()) {
+      if (typeof liff !== "undefined" && !liff.isLoggedIn()) {
         liff.login();
       }
-
     }
+
+    // จำกัดให้กรอกเบอร์โทรศัพท์เป็นตัวเลขเท่านั้น
+    document.getElementById("phoneNumber")
+      .addEventListener("input", function() {
+        this.value = this.value.replace(/[^0-9]/g, "").slice(0, 10);
+      });
 
     // ยืนยันการลงทะเบียน
     registrationForm.addEventListener(
       "submit",
       async function(event) {
-
         event.preventDefault();
 
         if (isSubmitting) return;
@@ -578,7 +774,7 @@
 
         if (!roomNumber || !phoneNumber) {
           showStatus(
-            "กรุณากรอกเลขห้องและเบอร์โทรศัพท์ให้ครบ",
+            "กรุณากรอกหมายเลขห้องและเบอร์โทรศัพท์ให้ครบ",
             "error"
           );
           return;
@@ -586,7 +782,7 @@
 
         if (!/^[0-9]{10}$/.test(phoneNumber)) {
           showStatus(
-            "กรุณากรอกเบอร์โทรศัพท์ 10 หลัก",
+            "กรุณากรอกเบอร์โทรศัพท์ให้ครบ 10 หลัก",
             "error"
           );
           return;
@@ -597,7 +793,6 @@
         registerButton.textContent = "กำลังลงทะเบียน...";
 
         try {
-
           showStatus("กำลังตรวจสอบข้อมูลและลงทะเบียน...");
 
           const result = await callRegistrationAPI({
@@ -627,7 +822,6 @@
           );
 
         } catch (error) {
-
           console.error("Registration Error:", error);
 
           showStatus(
@@ -636,19 +830,15 @@
           );
 
         } finally {
-
           isSubmitting = false;
           registerButton.disabled = false;
           registerButton.textContent = "ยืนยันการลงทะเบียน";
-
         }
-
       }
     );
 
     // เริ่มต้นเมื่อเปิดหน้าเว็บ
     initializeLiff();
-
   </script>
 
 </body>
