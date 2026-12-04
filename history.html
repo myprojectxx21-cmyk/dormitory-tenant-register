@@ -461,23 +461,27 @@ function getAmount(bill) {
   ], 0)) || 0;
 }
 
+
 function getStatus(bill) {
   const raw = String(getValue(bill, [
+    "BillStatus",
+    "billStatus",
     "Status",
-    "status",
-    "PaymentStatus"
+    "status"
   ], "")).trim().toLowerCase();
 
+  // ตรวจสอบสถานะที่ชำระแล้ว
   if (
-    raw.includes("paid") ||
-    raw.includes("ชำระ") ||
-    raw.includes("จ่ายแล้ว")
+    raw === "ชำระแล้ว" ||
+    raw === "paid"
   ) {
     return "paid";
   }
 
+  // สถานะอื่นให้ถือว่ายังไม่ชำระ
   return "unpaid";
 }
+
 
 function formatMonth(value) {
   if (!value) return "-";
